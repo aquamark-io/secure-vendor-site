@@ -128,7 +128,7 @@
       if (!msg.value.trim()) { msg.setAttribute('aria-invalid', 'true'); bad = bad || msg; }
       if (bad) { say(bad === name ? 'Please enter your name.' : bad === email ? 'Please enter a valid email address.' : 'Please write a message.', false); bad.focus(); return; }
       btn.disabled = true; btn.textContent = 'Sending\u2026'; status.hidden = true;
-      fetch('https://portal.securefunder.org/message', { method: 'POST', body: new FormData(form) })
+      fetch('https://portal.securevendor.org/message', { method: 'POST', body: new FormData(form) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
           if (d && d.ok) { form.reset(); say('Thanks, your message is on its way. We\u2019ll reply by email.', true); btn.textContent = 'Sent'; return; }

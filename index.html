@@ -274,7 +274,7 @@
       e.preventDefault();
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(input.value.trim())) { input.setAttribute('aria-invalid', 'true'); say('Please enter a valid email address.', false); input.focus(); return; }
       btn.disabled = true; btn.textContent = 'Subscribing\u2026'; msg.hidden = true;
-      fetch('https://portal.securefunder.org/newsletter', { method: 'POST', body: new FormData(form) })
+      fetch('https://portal.securevendor.org/newsletter', { method: 'POST', body: new FormData(form) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
           if (d && d.ok) { form.reset(); say('Thanks, you\u2019re subscribed.', true); btn.textContent = 'Subscribed'; return; }
