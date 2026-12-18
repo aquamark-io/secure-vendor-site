@@ -30,6 +30,7 @@
   a.dir-card:hover { border-color: var(--accent); }
   .dir-logo { width: 100%; height: 92px; display: flex; align-items: center; justify-content: center; background: #FAFAFB; border: 1px solid #EEF0F3; padding: 14px; }
   .dir-logo img { max-width: 100%; max-height: 64px; object-fit: contain; }
+  .dir-logo.wide { padding-left: 4px; padding-right: 4px; }
   .dir-tag { margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .dir-wrap .empty { border: 0; padding: 20px; }
   @media (max-width: 560px) { .dir-search-row .btn { padding-left: 14px; padding-right: 14px; } }
@@ -153,14 +154,14 @@
       { name: "HyperVerge", status: "pending", charter: true, logo: "/hyperverge.png", url: "https://hyperverge.co/" },
       { name: "MoneyThumb", status: "pending", charter: true, logo: "/moneythumb.png", url: "https://www.moneythumb.com/" },
       { name: "Ocrolus", status: "pending", charter: true, logo: "/ocrolus.png", url: "https://www.ocrolus.com/small-business-funding/#encor" },
-      { name: "Tennis Finance", status: "pending", charter: true, logo: "/tennis-finance.png", url: "https://tennisfinance.com/" }
+      { name: "Tennis Finance", status: "pending", charter: true, logo: "/tennis-finance.png", url: "https://tennisfinance.com/", wide: true }
     ];
     function card(m) {
       var a = document.createElement(m.url ? 'a' : 'div');
       a.className = 'dir-card';
       if (m.url) { a.href = m.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       a.setAttribute('aria-label', m.name);
-      var box = document.createElement('div'); box.className = 'dir-logo';
+      var box = document.createElement('div'); box.className = m.wide ? 'dir-logo wide' : 'dir-logo';
       var img = document.createElement('img'); img.src = m.logo; img.alt = m.name; img.loading = 'lazy'; box.appendChild(img);
       a.appendChild(box);
       if (m.charter) { var t = document.createElement('div'); t.className = 'dir-tag'; t.textContent = 'Charter Member'; a.appendChild(t); }

@@ -91,10 +91,11 @@ a.client-slot.soon:hover { color: var(--accent); }
 .client-name { font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
 .client-slot.soon { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 640px) {
-  .client-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
-  .client-slot { height: 60px; }
-  .client-slot img { max-height: 36px; max-width: 100%; }
-  .client-slot img.logo-wide { max-width: 100%; }
+  .client-grid { grid-template-columns: 1fr; gap: 4px; }
+  .client-slot { height: 64px; }
+  .client-slot.soon { height: 44px; }
+  .client-slot img { max-height: 40px; max-width: 200px; }
+  .client-slot img.logo-wide { max-width: 215px; }
 }
 
 /* Sections */
