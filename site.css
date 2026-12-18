@@ -336,3 +336,5 @@ a.press-row:hover h3 { color: var(--link); }
   .pull blockquote { font-size: 19px; }
 }
 
+
+.elig-note { margin-top: 20px; padding: 16px 20px; background: #F4EEFB; border-radius: 4px; color: var(--ink); font-size: 16px; line-height: 1.5; }
