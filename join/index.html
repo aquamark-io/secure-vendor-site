@@ -69,7 +69,7 @@
 
 
 <header class="nav">
-  <div class="announce">🚀 <strong>Launching January 2027</strong><span class="ann-dot"> &middot; </span><span class="ann-sub">Charter designation through April</span></div>
+  <div class="announce">🚀 <strong>Launching January 2027</strong><span class="ann-dot"> &middot; </span><span class="ann-sub">Charter designation through March</span></div>
   <div class="wrap">
     <a class="nav-logo" href="../" aria-label="Secure Vendor home"><img src="../vendor-rings.png?v=c6db47a4" alt=""><span>Secure Vendor<sup>&trade;</sup></span></a>
     <nav class="nav-links" aria-label="Primary">
@@ -177,9 +177,9 @@
     var file = document.getElementById('jf-logo'), drop = document.getElementById('jf-drop'), dropText = document.getElementById('jf-drop-text');
     var MAX = 5 * 1024 * 1024, TYPES = ['image/png', 'image/jpeg', 'image/webp'];
     document.getElementById('jf-t').value = String(Date.now());
-    // Charter note: only for sign-ups through April 30, 2027 (Pacific time).
+    // Charter note: only for sign-ups through March 31, 2027 (Pacific time).
     var cn = document.getElementById('charterNote');
-    if (cn && new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }) >= '2027-05-01') cn.hidden = true;
+    if (cn && new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }) >= '2027-04-01') cn.hidden = true;
 
     function showError(msg) { err.textContent = msg; err.hidden = false; }
     function clearError() { err.hidden = true; err.textContent = ''; }
