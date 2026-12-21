@@ -91,6 +91,10 @@
   <section class="rq-block">
     <div class="rq-wrap">
       <div class="dir-group">
+        <h2>Charter Members</h2>
+        <div class="dir-wrap"><div class="dir-grid" id="charter"></div></div>
+      </div>
+      <div class="dir-group">
         <h2>Certified Members</h2>
         <div class="dir-wrap"><div class="dir-grid" id="certified"></div></div>
       </div>
@@ -167,16 +171,18 @@
       var box = document.createElement('div'); box.className = m.wide ? 'dir-logo wide' : 'dir-logo';
       var img = document.createElement('img'); img.src = m.logo; img.alt = m.name; img.loading = 'lazy'; box.appendChild(img);
       a.appendChild(box);
-      if (m.charter) { var t = document.createElement('div'); t.className = 'dir-tag'; t.textContent = 'Charter Member'; a.appendChild(t); }
+      // Charter members have their own section, so their tag shows their status.
+      if (m.charter) { var t = document.createElement('div'); t.className = 'dir-tag'; t.textContent = m.status === 'certified' ? 'Certified' : 'Pending Review'; a.appendChild(t); }
       return a;
     }
-    var GROUPS = [['certified', 'No certified members yet.'], ['pending', 'No companies pending review yet.']];
+    var GROUPS = [['charter', 'No charter members yet.'], ['certified', 'No certified members yet.'], ['pending', 'No companies pending review yet.']];
+    function inGroup(m, g) { return g === 'charter' ? !!m.charter : !m.charter && m.status === g; }
     var input = document.getElementById('dirSearch'), count = document.getElementById('dirCount');
     function render() {
       var q = input.value.trim().toLowerCase(), shown = 0;
       GROUPS.forEach(function (g) {
         var el = document.getElementById(g[0]);
-        var list = MEMBERS.filter(function (m) { return m.status === g[0] && (!q || m.name.toLowerCase().indexOf(q) !== -1); });
+        var list = MEMBERS.filter(function (m) { return inGroup(m, g[0]) && (!q || m.name.toLowerCase().indexOf(q) !== -1); });
         el.innerHTML = ''; shown += list.length;
         if (!list.length) { el.className = 'empty'; el.textContent = q ? 'No matches.' : g[1]; return; }
         el.className = 'dir-grid';
